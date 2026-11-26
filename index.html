@@ -126,12 +126,22 @@ button,input,textarea{font:inherit;color:inherit}
 }
 #boot.done{
   clip-path:circle(0% at 50% 50%);
-  transition:clip-path 1.15s var(--ease-io);
+  transition:clip-path .7s var(--ease-io);
   pointer-events:none;
 }
+.boot-skip{
+  position:absolute;right:var(--gut);top:clamp(20px,3.4vw,42px);z-index:2;
+  border:1px solid var(--line);background:var(--ink-2);color:var(--cream);
+  padding:10px 12px;cursor:pointer;font:400 10px/1 var(--mono);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.boot-skip:hover{border-color:var(--turmeric);color:var(--lemon)}
+.boot-skip span{margin-left:8px;color:var(--turmeric)}
 .boot-top,.boot-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.boot-top{padding-right:104px}
 .boot-top .label{color:var(--faint)}
 #bootStat{color:var(--turmeric)}
+@media(max-width:520px){#bootStat{display:none}}
 
 /* hello gets its own centred row and side padding so Caveat's
    entry stroke and trailing o are never clipped by the mask */
@@ -168,7 +178,7 @@ button,input,textarea{font:inherit;color:inherit}
 .boot-hello.draw{
   opacity:1;
   -webkit-mask-size:132% 100%;mask-size:132% 100%;
-  transition:-webkit-mask-size 1.5s var(--ease-io),mask-size 1.5s var(--ease-io),opacity .35s;
+  transition:-webkit-mask-size .8s var(--ease-io),mask-size .8s var(--ease-io),opacity .35s;
 }
 
 .boot-num{display:flex;align-items:baseline;gap:.35em}
@@ -313,10 +323,11 @@ body.menu-on nav{color:var(--cream)}
   min-height:100svh;
   background:var(--lemon);
   color:var(--charcoal);
-  display:flex;flex-direction:column;justify-content:center;
+  display:flex;flex-direction:column;justify-content:flex-start;
   padding:calc(var(--gut) + 46px) var(--gut) var(--gut);
   overflow:hidden;
 }
+.hero-copy{width:100%;margin:auto 0}
 .hero-word{
   font-family:var(--display);
   font-size:clamp(76px,20.5vw,310px);
@@ -328,12 +339,43 @@ body.menu-on nav{color:var(--cream)}
   margin-bottom:.06em;
 }
 .hero-word span{display:inline-block;will-change:transform}
+.hero-kicker{
+  margin:0 auto clamp(20px,4.6vh,44px);
+  font:500 clamp(9px,1vw,12px)/1.5 var(--mono);
+  letter-spacing:.18em;text-align:center;text-transform:uppercase;
+  color:rgba(46,46,46,.68);
+}
 .hero-sub{
   font-family:var(--display);
   font-size:clamp(22px,5.4vw,78px);
   line-height:1;letter-spacing:.055em;text-transform:uppercase;
   text-align:center;
   color:var(--charcoal);
+}
+.hero-intro{
+  max-width:38rem;margin:clamp(18px,3vh,30px) auto 0;
+  font-size:clamp(15px,1.35vw,18px);line-height:1.55;text-align:center;
+  color:rgba(46,46,46,.78);text-wrap:balance;
+}
+.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:clamp(20px,3.2vh,32px)}
+.hero-action{
+  min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:18px;
+  padding:0 18px;border:1px solid rgba(46,46,46,.36);border-radius:2px;
+  font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);
+}
+.hero-action:first-child{background:var(--charcoal);color:var(--lemon);border-color:var(--charcoal)}
+.hero-action:hover{transform:translateY(-2px);background:var(--charcoal);color:var(--lemon);border-color:var(--charcoal)}
+.hero-action:first-child:hover{background:transparent;color:var(--charcoal)}
+.hero-action span{font-size:14px;letter-spacing:0}
+@media(max-width:640px){
+  #hero{padding-top:calc(76px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .hero-copy{margin:clamp(30px,8svh,56px) 0 auto}
+  .hero-kicker{max-width:30ch}
+  .hero-intro{max-width:34ch}
+  .hero-rail{margin:0 calc(-1 * var(--gut));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .scroll-cue{gap:5px;letter-spacing:.18em}
+  .scroll-cue i{height:22px}
 }
 .hero-tri{
   display:flex;align-items:center;justify-content:center;
@@ -347,7 +389,9 @@ body.menu-on nav{color:var(--cream)}
 .hero-tri b{width:5px;height:5px;border-radius:50%;background:var(--charcoal);display:block}
 
 .hero-rail{
-  position:absolute;left:0;right:0;bottom:calc(clamp(16px,3vw,34px) + clamp(18px,2.8vw,40px));
+  position:relative;left:auto;right:auto;bottom:auto;flex:0 0 auto;
+  width:calc(100% + 2 * var(--gut));
+  margin:0 calc(-1 * var(--gut)) calc(-1 * var(--gut));
   padding:0 var(--gut);
   display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
 }
@@ -359,6 +403,7 @@ body.menu-on nav{color:var(--cream)}
   font-family:var(--mono);font-size:10px;letter-spacing:.24em;
   text-transform:uppercase;color:rgba(46,46,46,.7);
 }
+.scroll-cue:hover{color:var(--charcoal)}
 .scroll-cue i{display:block;width:1px;height:34px;background:rgba(46,46,46,.3);position:relative;overflow:hidden}
 .scroll-cue i::after{
   content:'';position:absolute;inset:0;background:var(--charcoal);
@@ -712,6 +757,14 @@ body.menu-on nav{color:var(--cream)}
   content:'';position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 90% at 85% 8%,rgba(255,190,11,.10),transparent 58%);
 }
+@media(min-width:901px){
+  .card:has(.trace[open]){
+    max-height:calc(100svh - var(--navh,84px) - 32px);overflow:auto;align-items:start;
+    scrollbar-width:thin;scrollbar-color:var(--turmeric) rgba(247,243,230,.08);
+  }
+  .card:has(.trace[open])::-webkit-scrollbar{width:6px;height:6px}
+  .card:has(.trace[open])::-webkit-scrollbar-thumb{background:var(--turmeric);border-radius:6px}
+}
 @media (max-width:900px){
   .card{grid-template-columns:1fr;gap:18px;padding:22px 18px}
   .card-wrap{height:auto;position:relative;top:auto;padding:12px var(--gut)}
@@ -741,6 +794,28 @@ body.menu-on nav{color:var(--cream)}
 }
 .spec div b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);font-weight:500;padding-top:2px}
 .spec code{font-family:var(--mono);font-size:.92em;color:var(--lemon);background:rgba(255,244,79,.08);padding:1px 5px;border-radius:3px}
+.trace{margin-top:14px;border-top:1px solid var(--line)}
+.trace summary{
+  min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  cursor:pointer;list-style:none;color:var(--cream);
+  font:500 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+}
+.trace summary::-webkit-details-marker{display:none}
+.trace summary::after{content:'+';font-size:18px;line-height:1;color:var(--turmeric)}
+.trace[open] summary::after{content:'−'}
+.trace summary:focus-visible{outline:2px solid var(--turmeric);outline-offset:3px}
+.trace-hint{color:var(--faint);font-size:9px;letter-spacing:.08em;text-align:right}
+.trace-body{padding:2px 0 4px}
+.trace-example{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.55}
+.trace-example b{color:var(--lemon);font:500 9px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.trace-steps{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line-soft)}
+.trace-step{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.trace-step>span{font:400 10px/1.5 var(--mono);color:var(--turmeric)}
+.trace-step b{display:block;margin-bottom:3px;color:var(--cream);font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.trace-step p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.field-note{margin:12px 0 0;padding:10px 12px;border-left:2px solid var(--turmeric);background:rgba(255,190,11,.045)}
+.field-note b{display:block;margin-bottom:4px;color:var(--turmeric);font:500 9px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.field-note p{margin:0;color:var(--cream);font-size:12px;line-height:1.55}
 .card-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:clamp(16px,2.4vw,24px)}
 .golink{
   display:inline-flex;align-items:center;gap:8px;
@@ -1219,11 +1294,18 @@ body.on-lemon #progTicks i{border-color:rgba(46,46,46,.22)}
   .deck-count{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
   .deck-count b{color:var(--turmeric);font-weight:400}
   .deck-dots{display:flex;gap:6px;flex:1}
-  .deck-dots i{
-    height:2px;flex:1;background:var(--line);display:block;border-radius:2px;
-    transition:background .3s var(--ease);
+  .deck-dots button{
+    position:relative;flex:1;min-width:20px;height:44px;padding:0;border:0;
+    background:transparent;cursor:pointer;
   }
-  .deck-dots i.on{background:var(--turmeric)}
+  .deck-dots button::before{
+    content:'';position:absolute;left:0;right:0;top:50%;height:2px;
+    border-radius:2px;background:var(--line);transform:translateY(-50%);
+    transition:background .3s var(--ease),height .3s var(--ease);
+  }
+  .deck-dots button.on::before{background:var(--turmeric);height:3px}
+  .deck-dots button:hover::before{background:var(--cream)}
+  .deck-dots button.on:hover::before{background:var(--turmeric)}
   .deck-hint{
     font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
     display:flex;align-items:center;gap:6px;
@@ -1326,6 +1408,7 @@ footer b{color:var(--muted);font-weight:400}
   .lines span i{transform:none}
 }
 </style>
+<noscript><style>#boot{display:none!important}.rv{opacity:1!important;transform:none!important}.lines span i{transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -1346,6 +1429,7 @@ footer b{color:var(--muted);font-weight:400}
   <div class="boot-top">
     <span class="label">Establishing session</span>
     <span class="label" id="bootStat">Handshake</span>
+    <button class="boot-skip" id="bootSkip" type="button">Skip intro <span aria-hidden="true">&#8599;</span></button>
   </div>
   <div class="boot-mid">
     <div class="boot-policy" id="bootPolicy" aria-hidden="true">
@@ -1377,7 +1461,7 @@ footer b{color:var(--muted);font-weight:400}
   <div class="nav-mid">
     <a href="#about">About</a>
     <a href="#stack">Stack</a>
-    <a href="#work">Work</a>
+    <a href="#work">Projects</a>
     <a href="#path">Path</a>
     <a href="#contact">Contact</a>
   </div>
@@ -1387,7 +1471,7 @@ footer b{color:var(--muted);font-weight:400}
 <div id="menu">
   <a href="#about"><em>01</em>About</a>
   <a href="#stack"><em>02</em>Stack</a>
-  <a href="#work"><em>03</em>Work</a>
+  <a href="#work"><em>03</em>Projects</a>
   <a href="#path"><em>04</em>Path</a>
   <a href="#contact"><em>05</em>Contact</a>
   <div class="menu-foot">
@@ -1398,17 +1482,27 @@ footer b{color:var(--muted);font-weight:400}
 
 <!-- ══ HERO ══ -->
 <section id="hero">
+  <div class="hero-copy">
+  <p class="hero-kicker">Krishna Vamsi Merikapudi &nbsp;&middot;&nbsp; CSE &nbsp;&middot;&nbsp; Cloud Security</p>
   <h1 class="hero-word" id="hw" aria-label="Secure">
     <span>S</span><span>E</span><span>C</span><span>U</span><span>R</span><span>E</span>
   </h1>
   <div class="hero-sub">By&nbsp;Design</div>
+  <p class="hero-intro">I build software where money moves, privacy matters, and every change leaves a trail.</p>
+  <div class="hero-actions">
+    <a class="hero-action" href="#work">See the evidence <span aria-hidden="true">&#8595;</span></a>
+    <a class="hero-action" href="#contact">Start a conversation <span aria-hidden="true">&#8599;</span></a>
+  </div>
   <div class="hero-tri">
     <span>Identity</span><b></b><span>Boundaries</span><b></b><span>Audit</span>
+  </div>
   </div>
 
   <div class="hero-rail">
     <div class="copyr label">&copy; 2026 &middot; Krishna Vamsi</div>
-    <div class="scroll-cue"><span>Scroll</span><i></i></div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to explore the portfolio">
+      <span>Scroll to explore</span><i aria-hidden="true"></i>
+    </a>
     <div class="stamp">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="cp" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
@@ -1455,7 +1549,7 @@ footer b{color:var(--muted);font-weight:400}
   <span class="k">"track"</span>:    <span class="v">"Cloud Security"</span>,
   <span class="k">"based"</span>:    <span class="v">"Bengaluru, IN"</span>,
   <span class="k">"now"</span>:      <span class="v">"Networking &#8594; AWS IAM"</span>,
-  <span class="k">"shipped"</span>:  <span class="v">4</span>,
+  <span class="k">"projects"</span>: <span class="v">6</span>,
   <span class="k">"effect"</span>:   <span class="v">"Allow"</span>
 }</pre>
       <div class="idcard-foot">
@@ -1484,7 +1578,7 @@ footer b{color:var(--muted);font-weight:400}
         <div><span class="label">Track</span><b class="dx">Cloud Security</b></div>
         <div><span class="label">Degree</span><b class="dx">B.E. CSE</b></div>
         <div><span class="label">Focus</span><b class="dx">Identity &amp; Audit</b></div>
-        <div><span class="label">Shipped</span><b class="dx">4 Projects</b></div>
+        <div><span class="label">Projects</span><b class="dx">6 Builds</b></div>
         <div><span class="label">Graduating</span><b class="dx">Feb 2028</b></div>
       </div>
     </div>
@@ -1588,18 +1682,25 @@ footer b{color:var(--muted);font-weight:400}
   <div class="sec ev-head" style="padding-bottom:0">
     <span class="wm" aria-hidden="true">03</span>
     <div class="sec-head rv">
-      <span class="label dx">03 / Evidence</span>
+      <span class="label dx">03 / Projects</span>
       <span class="rule"></span>
     </div>
     <div class="ev-intro">
       <h2 class="big-title rv">The <span class="out">Evidence</span></h2>
-      <p class="ev-note rv d1">Four builds &mdash; every one live, open-source, or both. Each card is a claim and the thing that backs it up. Keep scrolling and they stack.</p>
+      <p class="ev-note rv d1">Six builds, from privacy-preserving lookups to an offline retail till. Each case shows the decision behind the interface and the evidence that supports it.</p>
     </div>
   </div>
 
-  <div class="deck-bar" aria-hidden="true">
-    <span class="deck-count"><b id="deckNow">01</b> / 04</span>
-    <span class="deck-dots" id="deckDots"><i class="on"></i><i></i><i></i><i></i></span>
+  <div class="deck-bar" role="group" aria-label="Project navigation">
+    <span class="deck-count" aria-live="polite"><b id="deckNow">01</b> / 06</span>
+    <span class="deck-dots" id="deckDots" role="group" aria-label="Jump to a project">
+      <button type="button" class="on" aria-label="Go to project 1" aria-current="step"></button>
+      <button type="button" aria-label="Go to project 2"></button>
+      <button type="button" aria-label="Go to project 3"></button>
+      <button type="button" aria-label="Go to project 4"></button>
+      <button type="button" aria-label="Go to project 5"></button>
+      <button type="button" aria-label="Go to project 6"></button>
+    </span>
     <span class="deck-hint">Swipe<span>&#8594;</span></span>
   </div>
 
@@ -1747,6 +1848,108 @@ footer b{color:var(--muted);font-weight:400}
         <div class="tag-row"><span>HTML</span><span>CSS</span><span>Vanilla JS</span><span>SVG Filters</span></div>
       </div>
     </article></div>
+
+    <div class="card-wrap">
+      <button class="cover" type="button" data-title="LifeBridge" aria-expanded="false" aria-controls="case05">
+        <span class="cover-top"><span class="cover-i">E—05</span><span class="cover-kind">Safety</span></span>
+        <span class="cover-art" aria-hidden="true">
+          <span class="pl-tag">Pipeline<s>Gemini + rules</s></span>
+          <pre><b>messy input</b> + photo
+<u>        ↓</u> schema + evidence
+<b>verified action card</b>
+<i>112 stays one tap away</i></pre>
+        </span>
+        <span class="cover-name">LifeBridge</span>
+        <span class="cover-sub">Emergency action assistant</span>
+        <span class="cover-go">Open the case<i>&#8599;</i></span>
+      </button>
+      <article class="card" id="case05">
+        <div>
+          <div class="card-i"><span>E—05</span><u></u><em>Safety</em></div>
+          <h3>LifeBridge</h3>
+          <div class="kicker dx">Gemini-powered emergency action assistant</div>
+          <div class="proves"><b>What it proves —</b> In a stressful moment, an AI answer needs a verification layer between interpretation and action.</div>
+          <p class="body">Built for PromptWars × TechVerse, LifeBridge turns a messy description and optional photo into a structured action card: what to do now, who to call, what responders still need to know, and a shareable SOS message.</p>
+          <div class="card-foot">
+            <a class="golink" href="https://lifebridge-xtwa.onrender.com" target="_blank" rel="noopener">Live app &#8599;</a>
+            <a class="golink" href="https://github.com/Krishnavamsi0018/Prompt-Wars-MKV" target="_blank" rel="noopener">Source &#8599;</a>
+          </div>
+        </div>
+        <div>
+          <div class="spec">
+            <div><b>Interpret</b><span>Gemini turns multilingual text and optional photos into a typed assessment; Pydantic validates the response before it reaches the interface.</span></div>
+            <div><b>Verify</b><span>Code checks evidence quotes, applies deterministic red-flag rules, and selects first-aid steps and emergency numbers from fixed data.</span></div>
+            <div><b>Fallback</b><span>If the model is unavailable or its response fails validation, a deterministic safety card still appears. Call 112 stays visible and never depends on AI.</span></div>
+            <div><b>Boundary</b><span>The server holds the Gemini key. The app gives general safety guidance; it does not diagnose or contact emergency services.</span></div>
+          </div>
+          <div class="tag-row"><span>Python</span><span>FastAPI</span><span>Gemini</span><span>Pydantic</span><span>HTML / CSS / JS</span></div>
+          <details class="trace">
+            <summary><span>Trace a request</span><span class="trace-hint">Synthetic example · no request sent</span></summary>
+            <div class="trace-body">
+              <p class="trace-example"><b>Example input</b><br>“Someone slipped near the entrance. I’m not sure what help they need.”</p>
+              <ol class="trace-steps">
+                <li class="trace-step"><span>01</span><div><b>Interpret</b><p>Gemini proposes a typed incident assessment and quotes the words it used as evidence.</p></div></li>
+                <li class="trace-step"><span>02</span><div><b>Check</b><p>The server validates the schema, checks evidence against the input, and applies deterministic red-flag rules.</p></div></li>
+                <li class="trace-step"><span>03</span><div><b>Constrain</b><p>Code selects vetted protocol steps and fixed emergency numbers; it does not accept generated instructions or phone numbers.</p></div></li>
+                <li class="trace-step"><span>04</span><div><b>Act safely</b><p>A structured action card is assembled. If Gemini is unavailable, a rule-based fallback appears; Call 112 stays available.</p></div></li>
+              </ol>
+              <aside class="field-note"><b>Field note</b><p>The model interprets the situation. Code checks what can be trusted before it becomes an action.</p></aside>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <div class="card-wrap">
+      <button class="cover" type="button" data-title="Sri Sai POS" aria-expanded="false" aria-controls="case06">
+        <span class="cover-top"><span class="cover-i">E—06</span><span class="cover-kind">Offline first</span></span>
+        <span class="cover-art" aria-hidden="true">
+          <span class="pl-tag">Checkout<s>local SQLite</s></span>
+          <pre><b>scan → basket → pay</b>
+<u>       one transaction</u>
+<i>cash · UPI · khata</i>
+<em>then print the receipt</em></pre>
+        </span>
+        <span class="cover-name">Sri Sai POS</span>
+        <span class="cover-sub">Retail desktop point of sale</span>
+        <span class="cover-go">Open the case<i>&#8599;</i></span>
+      </button>
+      <article class="card" id="case06">
+        <div>
+          <div class="card-i"><span>E—06</span><u></u><em>Offline first</em></div>
+          <h3>Sri Sai<br>POS</h3>
+          <div class="kicker dx">Offline-first retail point of sale</div>
+          <div class="proves"><b>What it proves —</b> A shop counter needs a fast, dependable till even when the internet is not part of the transaction.</div>
+          <p class="body">A desktop point of sale for Sri Sai Provision Store, designed around a real counter workflow: scan, adjust quantities, take payment, and print. Billing stays local, with no network call in the checkout path.</p>
+          <div class="card-foot">
+            <span class="label" style="color:var(--faint)">Electron desktop app</span>
+            <span class="label" style="color:var(--faint)">Built for Sri Sai Provision Store</span>
+          </div>
+        </div>
+        <div>
+          <div class="spec">
+            <div><b>Checkout</b><span>Each sale is written in a single SQLite transaction; thermal printing runs asynchronously after the billing response.</span></div>
+            <div><b>Keyboard first</b><span>Designed for scanning and quick operation without a mouse, with visible shortcuts for search, hold/resume, payment, and clearing the sale.</span></div>
+            <div><b>Architecture</b><span>Electron + React + Vite with Prisma and SQLite. The renderer talks to the database through a context bridge and validated IPC controllers.</span></div>
+            <div><b>Audit model</b><span>Original bills are treated as append-only history. Return and void handling is on the roadmap as separate dated adjustments, not edits to past bills.</span></div>
+          </div>
+          <div class="tag-row"><span>Electron</span><span>React</span><span>Vite</span><span>Prisma</span><span>SQLite</span></div>
+          <details class="trace">
+            <summary><span>Trace a checkout</span><span class="trace-hint">Sample sale · local only</span></summary>
+            <div class="trace-body">
+              <p class="trace-example"><b>Example basket</b><br>2 items · UPI · print receipt</p>
+              <ol class="trace-steps">
+                <li class="trace-step"><span>01</span><div><b>Build the basket</b><p>Scan items and adjust quantities with the keyboard; the visible command strip mirrors the till shortcuts.</p></div></li>
+                <li class="trace-step"><span>02</span><div><b>Commit once</b><p>The checkout writes through one SQLite transaction. The billing path makes no network request.</p></div></li>
+                <li class="trace-step"><span>03</span><div><b>Print after reply</b><p>The sale result returns first; thermal printing runs asynchronously and reports its actual outcome.</p></div></li>
+                <li class="trace-step"><span>04</span><div><b>Keep the record</b><p>The original bill remains in the sales history. Return and void adjustments are planned as separate dated records.</p></div></li>
+              </ol>
+              <aside class="field-note"><b>Field note</b><p>A failed printer must never make a successful sale look like a failed one—or a failed print look successful.</p></aside>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
 
     <div class="stack-hold" aria-hidden="true"></div>
   </div>
@@ -1915,6 +2118,12 @@ footer b{color:var(--muted);font-weight:400}
   <div class="cv-p"><h3>This portfolio <em>Hand-built, zero dependencies</em></h3>
     <ul><li>Single HTML file, self-hosted fonts, no third-party requests; native CSS/SVG motion; accessible, reduced-motion aware.</li></ul>
     <p class="cv-u">github.com/Krishnavamsi0018/PortfolioMKV</p></div>
+  <div class="cv-p"><h3>LifeBridge <em>Emergency action assistant &middot; PromptWars × TechVerse</em></h3>
+    <ul><li>Gemini assessment passes through typed schema validation, evidence checks, deterministic safety rules, and fixed response protocols before becoming an action card.</li></ul>
+    <p class="cv-u">github.com/Krishnavamsi0018/Prompt-Wars-MKV &middot; lifebridge-xtwa.onrender.com</p></div>
+  <div class="cv-p"><h3>Sri Sai POS <em>Offline-first retail desktop point of sale</em></h3>
+    <ul><li>Keyboard-first checkout through Electron and SQLite; a single transaction per sale, with database access isolated behind validated IPC.</li></ul>
+    <p class="cv-u">Built for Sri Sai Provision Store</p></div>
 
   <div class="cv-cols">
     <div>
@@ -2017,11 +2226,12 @@ var introSkipped=false;
       if(boot.parentNode) boot.remove();
       scrollLock(false);
       start();
-    }, 1150);
+    }, 700);
   }
+  $('#bootSkip').addEventListener('click',finish);
   // rAF is throttled in background tabs, so the counter can stall forever and
   // leave a visitor staring at a locked black screen. Always finish regardless.
-  setTimeout(finish, 6400);
+  setTimeout(finish, 3500);
   // A returning visitor (within 30 days) has already seen the intro; respect their time.
   try{ var seenAt=+localStorage.getItem('kv-intro'); introSkipped=!!seenAt && (Date.now()-seenAt)<30*864e5; }catch(e){}
   // start() must wait for the rest of this script to define what it uses
@@ -2030,7 +2240,7 @@ var introSkipped=false;
 
   scrollLock(true);
 
-  var t0=performance.now(), DUR=1700;
+  var t0=performance.now(), DUR=950;
   (function tick(now){
     var p=Math.min((now-t0)/DUR,1);
     var e=1-Math.pow(1-p,2.4);              // decelerate into 100
@@ -2052,15 +2262,15 @@ var introSkipped=false;
     effect=$('#bootEffect');          // the rewrite above replaced the original node
     setTimeout(function(){ policy.classList.add('on'); },60);
     setTimeout(function(){
-      if(effect){ effect.setAttribute('data-txt','"Allow"'); effect.classList.add('allow'); decrypt(effect,520); }
-    }, 1500);
-    setTimeout(function(){ stat.textContent='Allow'; }, 1760);   // after the counter stops writing it
-    setTimeout(function(){ policy.classList.add('gone'); }, 2150);
+      if(effect){ effect.setAttribute('data-txt','"Allow"'); effect.classList.add('allow'); decrypt(effect,380); }
+    }, 730);
+    setTimeout(function(){ stat.textContent='Allow'; }, 940);   // after the counter stops writing it
+    setTimeout(function(){ policy.classList.add('gone'); }, 1050);
   }
-  setTimeout(function(){ hello.classList.add('draw'); }, 2380);
+  setTimeout(function(){ hello.classList.add('draw'); }, 1120);
 
-  // hold on hello for its full 1.5s write plus a beat to read it
-  setTimeout(finish, 2380 + 1500 + 520);
+  // Keep the first visit intro short, with a little time to read the greeting.
+  setTimeout(finish, 1120 + 800 + 180);
 })();
 
 /* ── 02 · CURSOR ──────────────────────────────────────── */
@@ -2112,7 +2322,7 @@ var introSkipped=false;
 
 /* ── 03 · SCROLL PROGRESS + CURSOR INVERT OVER HERO ──── */
 var prog=$('#prog'), hero=$('#hero'), closeEl=$('.close');
-var heroParts=$$('.hero-word,.hero-sub,.hero-tri'), wms=$$('.wm');
+var heroParts=$$('.hero-kicker,.hero-word,.hero-sub,.hero-intro,.hero-actions,.hero-tri'), wms=$$('.wm');
 function scrollFx(){
   if(RM) return;
   var H=hero.offsetHeight, y=scrollY;
@@ -2683,7 +2893,7 @@ function decrypt(el,dur){
   var CMDS=[
     {k:'Go',  t:'About',            run:function(){ jump('#about'); }},
     {k:'Go',  t:'Capability',       run:function(){ jump('#stack'); }},
-    {k:'Go',  t:'Evidence',         run:function(){ jump('#work'); }},
+    {k:'Go',  t:'Projects',         run:function(){ jump('#work'); }},
     {k:'Go',  t:'Trajectory',       run:function(){ jump('#path'); }},
     {k:'Go',  t:'Contact',          run:function(){ jump('#contact'); }},
     {k:'Copy',t:'Email address',    run:function(){ copyMail(); }},
@@ -2841,7 +3051,7 @@ function decrypt(el,dur){
 (function(){
   var stack=$('#stack-el'), wraps=$$('.card-wrap',stack);
   if(!stack||!wraps.length) return;
-  var now=$('#deckNow'), dots=$$('#deckDots i'), ui=$('#sheetUi'), closeBtn=$('#sheetClose'), label=$('#sheetLabel');
+  var now=$('#deckNow'), dots=$$('#deckDots button'), ui=$('#sheetUi'), closeBtn=$('#sheetClose'), label=$('#sheetLabel');
   if(ui && ui.parentNode!==document.body) document.body.appendChild(ui);   // escape .close's stacking context
   var mobile=function(){ return innerWidth<=900; };
   var open=null, raf=null;
@@ -2868,12 +3078,22 @@ function decrypt(el,dur){
     }
     if(now && now.textContent!==('0'+(best+1))){
       now.textContent='0'+(best+1);
-      dots.forEach(function(d,i){ d.classList.toggle('on',i===best); });
+      dots.forEach(function(d,i){
+        var current=i===best;
+        d.classList.toggle('on',current);
+        if(current) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current');
+      });
       audit('DECK','case '+(best+1)+' of '+wraps.length);
     }
   }
   function req(){ if(!raf) raf=requestAnimationFrame(paint); }
   stack.addEventListener('scroll',req,{passive:true});
+  dots.forEach(function(dot,i){
+    dot.addEventListener('click',function(){
+      var w=wraps[i]; if(!w) return;
+      stack.scrollTo({left:w.offsetLeft-(stack.clientWidth-w.offsetWidth)/2,behavior:RM?'auto':'smooth'});
+    });
+  });
   addEventListener('resize',function(){ if(open&&!mobile()) shut(true); req(); });
 
   /* ── the case sheet ── */
